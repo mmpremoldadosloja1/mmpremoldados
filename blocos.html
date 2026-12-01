@@ -313,7 +313,6 @@ h2{
 
 <script>
 
-
 function aumentar(btn){
   const input = btn.parentElement.querySelector('.qtd');
   input.value = parseInt(input.value) + 1;
@@ -495,11 +494,11 @@ function enviarWhatsApp(){
 
   carrinho.forEach(item=>{
 
-    msg += ${item.nome} - Qtd: ${item.qtd}%0A;
+    msg += `${item.nome} - Qtd: ${item.qtd}%0A`;
 
   });
 
-  window.open(https://wa.me/5561999385680?text=${msg});
+  window.open(`https://wa.me/5561999385680?text=${msg}`);
 
 }
 
