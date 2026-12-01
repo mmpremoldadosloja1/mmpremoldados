@@ -362,74 +362,95 @@ criarProduto(
   "img/pisos/conjunto-circulo-quadrado.jpg"
 );
 
-/* CRIAR PRODUTO */
+ }
 
-function criarProduto(
-  nome,
-  img,
-  opcoes = null
-){
+  carrinho.forEach((item, i)=>{
 
-  grid.innerHTML += `
+    lista.innerHTML += `
 
-  <div class="card">
+      <div class="item">
 
-    <img src="${img}">
+        <div class="info-item">
 
-    <h3>${nome}</h3>
+          <div class="titulo-item">${item.nome}</div>
 
-    ${
-      opcoes
-      ?
-      `
-      <select>
+          <div class="detalhe">
 
-        ${opcoes.map(
-          o => `<option>${o}</option>`
-        ).join('')}
+            Quantidade: <strong>${item.qtd}</strong>
 
-      </select>
-      `
-      :
-      ''
-    }
+          </div>
 
-    <div class="contador">
+        </div>
 
-      <button onclick="diminuir(this)">
-        −
-      </button>
+        <button class="remover" onclick="remover(${i})">
 
-      <input
-        type="number"
-        class="qtd"
-        value="1"
-        min="1"
-      >
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" width="20" height="20">
 
-      <button onclick="aumentar(this)">
-        +
-      </button>
+            <path d="M3 6h18"></path>
 
-    </div>
+            <path d="M8 6V4h8v2"></path>
 
-    <button
-      class="btn"
-      onclick="adicionarCarrinho(this)"
-    >
+            <path d="M6 6l1 14h10l1-14"></path>
 
-      Adicionar
+            <path d="M10 11v6"></path>
 
-    </button>
+            <path d="M14 11v6"></path>
 
-  </div>
+          </svg>
 
-  `;
+        </button>
+
+      </div>
+
+    `;
+
+  });
+
 }
+
+/* REMOVER */
+function remover(i){
+
+  carrinho.splice(i,1);
+
+  localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+  renderizar();
+
+}
+
+/* WHATSAPP */
+function enviarWhatsApp(){
+
+  let msg = "Pedido:%0A";
+
+  carrinho.forEach(item=>{
+
+    msg += `${item.nome} - Qtd: ${item.qtd}%0A`;
+
+  });
+
+  window.open(`https://wa.me/5561999385680?text=${msg}`);
+
+}
+
+/* DESKTOP */
+window.addEventListener("load", () => {
+
+  if(window.innerWidth >= 900){
+
+    document.getElementById("carrinho").classList.add("active");
+
+  }
+
+  renderizar();
+
+});
 
 </script>
 
 <script src="js/carrinho.js"></script>
+
 
 </body>
 </html>
