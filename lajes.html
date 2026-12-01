@@ -14,6 +14,7 @@ body{
   background:#fff;
   color:#000;
   padding-top:110px;
+  font-family: 'Montserrat', sans-serif;
   font-family:'Montserrat', sans-serif;
 }
 
@@ -44,6 +45,7 @@ nav{
   align-items:center;
 }
 
+.nav-left, .nav-right{
 .nav-left,
 .nav-right{
   display:flex;
@@ -100,6 +102,10 @@ h1{
 
 .imagem{
   width:100%;
+  height:150px;
+  background:#eee;
+  border-radius:10px;
+  margin-bottom:15px;
   height:180px;
   background:#f5f5f5;
   border-radius:16px;
@@ -116,19 +122,31 @@ h1{
   object-fit:contain;
 }
 
+/* ===== ORIGINAL ===== */
 /* ===== CONTEUDO ===== */
 
+.bloco{
+  background:#fff;
+  margin:20px;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
 .conteudo{
   display:flex;
   flex-direction:column;
   gap:12px;
 }
 
+select, input{
 /* ===== INPUTS ===== */
 
 select,
 input{
   width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:6px;
+  border:1px solid #ccc;
   padding:14px;
   border-radius:10px;
   border:1px solid #ddd;
@@ -166,14 +184,18 @@ select:invalid{
   display:flex;
   justify-content:center;
   align-items:center;
+  gap:5px;
+  margin-top:10px;
   gap:10px;
   margin-top:5px;
 }
 
 .contador button{
+  padding:5px 10px;
   width:38px;
   height:38px;
   border:none;
+  background:#eee;
   border-radius:50%;
   background:#f0f0f0;
   font-size:18px;
@@ -188,6 +210,7 @@ select:invalid{
 }
 
 .contador input{
+  width:30px;
   width:70px;
   text-align:center;
   font-weight:bold;
@@ -196,12 +219,16 @@ select:invalid{
 /* ===== BOTÃO ===== */
 
 .btn{
+  margin-top:15px;
+  width:70%;
+  padding:12px;
   margin-top:10px;
   width:100%;
   padding:14px;
   background:#e63946;
   color:#fff;
   border:none;
+  border-radius:8px;
   border-radius:12px;
   cursor:pointer;
   font-weight:700;
@@ -219,9 +246,13 @@ select:invalid{
   display:flex;
 }
 
+/* DESKTOP */
 /* ===== DESKTOP ===== */
 
 @media(min-width:900px){
+.btn-carrinho{
+  display:none !important;
+}
 
   .btn-carrinho{
     display:none !important;
@@ -229,6 +260,7 @@ select:invalid{
 
   .bloco{
     display:flex;
+    gap:20px;
     gap:30px;
     align-items:center;
     max-width:1100px;
@@ -236,6 +268,8 @@ select:invalid{
   }
 
   .imagem{
+    width:200px;
+    height:140px;
     width:260px;
     min-width:260px;
     height:220px;
@@ -243,6 +277,16 @@ select:invalid{
   }
 
   .conteudo{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    width:100%;
+  }
+
+  .conteudo select,
+  .conteudo input{
+    width:auto;
+    min-width:140px;
     flex:1;
   }
 
@@ -296,12 +340,14 @@ select:invalid{
 
 </header>
 
+<!-- CARRINHO (🔥 removido active daqui) -->
 <!-- CARRINHO -->
 <div class="carrinho-lateral" id="carrinho">
 
   <h3>Seu Carrinho</h3>
 
   <div class="lista-carrinho" id="lista"></div>
+  <button class="btn-finalizar" onclick="enviarWhatsApp()">Finalizar</button>
 
   <button class="btn-finalizar" onclick="enviarWhatsApp()">
     Finalizar
@@ -311,19 +357,35 @@ select:invalid{
 
 <div class="overlay" id="overlay" onclick="fecharCarrinho()"></div>
 
+<h1 style="text-align:center;color:#e63946;">LAJES</h1>
 <h1>LAJES</h1>
 
 <!-- LAJE -->
 <div class="bloco">
+<div class="imagem">
+<img src="img/lajes/laje.jpg">
+</div>
 
+<div class="conteudo">
+<select id="tipoLaje" required onchange="atualizarIsopor()">
+<option value="" disabled selected>Selecione a laje</option>
+<option value="H8">Laje de Teto H8</option>
+<option value="H10">Laje de Piso H10</option>
+</select>
   <div class="imagem">
     <img src="img/lajes/laje.jpg">
   </div>
 
+<select id="isopor" required>
+<option value="" disabled selected>Selecione o isopor</option>
+</select>
   <div class="conteudo">
 
+<input type="number" id="c" placeholder="Comprimento">
+<input type="number" id="l" placeholder="Largura">
     <select id="tipoLaje" required onchange="atualizarIsopor()">
 
+<div id="m2">0 m²</div>
       <option value="" disabled selected>
         Selecione a laje
       </option>
@@ -358,17 +420,34 @@ select:invalid{
 
   </div>
 
+<button class="btn" onclick="addLaje()">Adicionar</button>
+</div>
 </div>
 
 <!-- VIGA -->
 <div class="bloco">
+<div class="imagem">
+<img src="img/lajes/viga.jpg">
+</div>
 
+<div class="conteudo">
+<select id="tipoViga">
+<option>H8 TETO</option>
+<option>H10 PISO</option>
+</select>
   <div class="imagem">
     <img src="img/lajes/viga.jpg">
   </div>
 
+<input list="listaVigas" id="tamViga" placeholder="Tamanho">
+<datalist id="listaVigas"></datalist>
   <div class="conteudo">
 
+<div class="contador">
+<button onclick="dim('qv')">-</button>
+<input id="qv" value="1">
+<button onclick="mais('qv')">+</button>
+</div>
     <select id="tipoViga">
 
       <option>H8 TETO</option>
@@ -396,11 +475,29 @@ select:invalid{
 
   </div>
 
+<button class="btn" onclick="addViga()">Adicionar</button>
+</div>
 </div>
 
 <!-- ISOPOR -->
 <div class="bloco">
+<div class="imagem">
+<img src="img/lajes/isopor.jpg">
+</div>
 
+<div class="conteudo">
+<select id="tipoIso">
+<option>H8 - 7,5x33</option>
+<option>H8 - 7,5x40</option>
+<option>H10 - 9x33</option>
+<option>H10 - 9x40</option>
+</select>
+
+<div class="contador">
+<button onclick="dim('qi')">-</button>
+<input id="qi" value="1">
+<button onclick="mais('qi')">+</button>
+</div>
   <div class="imagem">
     <img src="img/lajes/isopor.jpg">
   </div>
@@ -432,6 +529,8 @@ select:invalid{
 
   </div>
 
+<button class="btn" onclick="addIso()">Adicionar</button>
+</div>
 </div>
 
 <script>
@@ -466,211 +565,209 @@ function atualizarIsopor(){
       `<option>9x40</option>`;
   }
 
-  <script>
-function aumentar(btn){
-  const input = btn.parentElement.querySelector('.qtd');
-  input.value = parseInt(input.value) + 1;
 }
 
-function diminuir(btn){
-  const input = btn.parentElement.querySelector('.qtd');
-  input.value = Math.max(1, parseInt(input.value) - 1);
-}
+/* CONTADOR */
 
-let carrinho;
+function mais(id){
 
-try {
+  let el =
+    document.getElementById(id);
 
-  carrinho = JSON.parse(localStorage.getItem('carrinho'));
-
-  if(!Array.isArray(carrinho)){
-    carrinho = [];
-  }
-
-}catch(e){
-
-  carrinho = [];
+  el.value =
+    parseInt(el.value || 1) + 1;
 
 }
 
-/* ADICIONAR */
-function adicionarCarrinho(botao){
+function dim(id){
 
-  const card = botao.closest('.card');
+  let el =
+    document.getElementById(id);
 
-  const nome = card.querySelector('h3').innerText;
-
-  const qtd = parseInt(card.querySelector('.qtd').value);
-
-  const existente = carrinho.find(item => item.nome === nome);
-
-  if(existente){
-
-    existente.qtd += qtd;
-
-  }else{
-
-    carrinho.push({
-      nome,
-      qtd
-    });
-
-  }
-
-  salvarCarrinho();
+  el.value =
+    Math.max(
+      1,
+      parseInt(el.value || 1) - 1
+    );
 
 }
 
-/* SALVAR */
-function salvarCarrinho(){
+/* LISTA VIGAS */
 
-  localStorage.setItem('carrinho', JSON.stringify(carrinho));
+for(let i = 0.8; i <= 6; i += 0.1){
 
-  renderizar();
-
-}
-
-/* ABRIR */
-function abrirCarrinho(){
-
-  document.getElementById("carrinho").classList.add("active");
-
-  document.getElementById("overlay").classList.add("active");
-
-  renderizar();
+  listaVigas.innerHTML +=
+    `<option value="${i.toFixed(1)}m">`;
 
 }
 
-/* FECHAR */
-function fecharCarrinho(){
+/* CALCULO M2 */
 
-  document.getElementById("carrinho").classList.remove("active");
+document
+  .getElementById("c")
+  .addEventListener("input", calcularM2);
 
-  document.getElementById("overlay").classList.remove("active");
+document
+  .getElementById("l")
+  .addEventListener("input", calcularM2);
+
+function calcularM2(){
+
+  let c =
+    parseFloat(
+      document.getElementById("c").value
+    ) || 0;
+
+  let l =
+    parseFloat(
+      document.getElementById("l").value
+    ) || 0;
+
+  let total =
+    (c * l).toFixed(2);
+
+  document.getElementById("m2").innerText =
+    total + " m²";
 
 }
 
-/* RENDER */
-function renderizar(){
+/* =========================
+   ADD LAJE
+========================= */
+/* ADD LAJE */
 
-  const lista = document.getElementById("lista");
+function addLaje(){
 
-  lista.innerHTML = "";
+  let tipo =
+    document.getElementById("tipoLaje").value;
 
-  /* CARRINHO VAZIO */
-  if(carrinho.length === 0){
+  let iso =
+    document.getElementById("isopor").value;
 
-    lista.innerHTML = `
+  let c =
+    document.getElementById("c").value;
 
-      <div class="carrinho-vazio">
+  let l =
+    document.getElementById("l").value;
 
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" width="50" height="50">
+  let m2 =
+    (
+      parseFloat(c || 0) *
+      parseFloat(l || 0)
+    ).toFixed(2);
 
-          <circle cx="9" cy="20" r="1"></circle>
+  if(!tipo || !iso || !c || !l){
 
-          <circle cx="18" cy="20" r="1"></circle>
-
-          <path d="M1 1h4l2.5 12h11.5l2-8H6"></path>
-
-        </svg>
-
-        <p>Seu carrinho está vazio</p>
-
-        <span>Adicione produtos para continuar</span>
-
-      </div>
-
-    `;
-
+    alert("Preencha todos os campos da laje");
     return;
 
   }
 
-  carrinho.forEach((item, i)=>{
+  carrinho.push({
 
-    lista.innerHTML += `
+    nome:
+`Laje
+${tipo}
+${iso}
+${c}x${l}
+Isopor ${iso}
+${c}m x ${l}m
+${m2} m²`,
 
-      <div class="item">
+    tipo,
+    iso,
+    c,
+    l,
+    m2,
 
-        <div class="info-item">
-
-          <div class="titulo-item">${item.nome}</div>
-
-          <div class="detalhe">
-
-            Quantidade: <strong>${item.qtd}</strong>
-
-          </div>
-
-        </div>
-
-        <button class="remover" onclick="remover(${i})">
-
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" width="20" height="20">
-
-            <path d="M3 6h18"></path>
-
-            <path d="M8 6V4h8v2"></path>
-
-            <path d="M6 6l1 14h10l1-14"></path>
-
-            <path d="M10 11v6"></path>
-
-            <path d="M14 11v6"></path>
-
-          </svg>
-
-        </button>
-
-      </div>
-
-    `;
+    qtd:1
 
   });
 
-}
+  salvarCarrinho();
 
-/* REMOVER */
-function remover(i){
-
-  carrinho.splice(i,1);
-
-  localStorage.setItem("carrinho", JSON.stringify(carrinho));
-
-  renderizar();
+  abrirCarrinho();
 
 }
 
-/* WHATSAPP */
-function enviarWhatsApp(){
+/* =========================
+   ADD VIGA
+========================= */
+/* ADD VIGA */
 
-  let msg = "Pedido:%0A";
+function addViga(){
 
-  carrinho.forEach(item=>{
+  let tipo =
+    document.getElementById("tipoViga").value;
 
-    msg += ${item.nome} - Qtd: ${item.qtd}%0A;
+  let tam =
+    document.getElementById("tamViga").value;
 
-  });
+  let qtd =
+    document.getElementById("qv").value;
 
-  window.open(https://wa.me/5561999385680?text=${msg});
+  if(!tam){
 
-}
-
-/* DESKTOP */
-window.addEventListener("load", () => {
-
-  if(window.innerWidth >= 900){
-
-    document.getElementById("carrinho").classList.add("active");
+    alert("Informe o tamanho da viga");
+    return;
 
   }
 
-  renderizar();
+  carrinho.push({
 
-});
+    nome:
+`Viga
+${tipo}
+${tam}`,
+
+    tipo,
+    tam,
+    qtd
+    qtd:qtd
+
+  });
+
+  salvarCarrinho();
+
+  abrirCarrinho();
+
+}
+
+/* =========================
+   ADD ISOPOR
+========================= */
+/* ADD ISOPOR */
+
+function addIso(){
+
+  let tipo =
+    document.getElementById("tipoIso").value;
+
+  let qtd =
+    document.getElementById("qi").value;
+
+  carrinho.push({
+
+    nome:
+`Isopor
+${tipo}`,
+
+    tipo,
+    qtd
+    qtd:qtd
+
+  });
+
+  salvarCarrinho();
+
+  abrirCarrinho();
+
+}
 
 </script>
 
+<script src="js/carrinho.js"></script>  
+  
 <script src="js/carrinho.js"></script>
 
 </body>
