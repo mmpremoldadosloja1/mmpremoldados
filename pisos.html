@@ -337,6 +337,7 @@ criarProduto(
 
 criarProduto(
   "Círculo Estelar 50cm",
+  "Círculo 50cm",
   "img/pisos/circulo-estelar.jpg"
 );
 
@@ -354,6 +355,7 @@ criarProduto(
 
 criarProduto(
   "Conjunto Passarela Estrelado 70x70cm",
+  "Conjunto Passarela 70x70cm",
   "img/pisos/passarela.jpg"
 );
 
@@ -362,95 +364,74 @@ criarProduto(
   "img/pisos/conjunto-circulo-quadrado.jpg"
 );
 
- }
+/* CRIAR PRODUTO */
 
-  carrinho.forEach((item, i)=>{
+function criarProduto(
+  nome,
+  img,
+  opcoes = null
+){
 
-    lista.innerHTML += `
+  grid.innerHTML += `
 
-      <div class="item">
+  <div class="card">
 
-        <div class="info-item">
+    <img src="${img}">
 
-          <div class="titulo-item">${item.nome}</div>
+    <h3>${nome}</h3>
 
-          <div class="detalhe">
+    ${
+      opcoes
+      ?
+      `
+      <select>
 
-            Quantidade: <strong>${item.qtd}</strong>
+        ${opcoes.map(
+          o => `<option>${o}</option>`
+        ).join('')}
 
-          </div>
+      </select>
+      `
+      :
+      ''
+    }
 
-        </div>
+    <div class="contador">
 
-        <button class="remover" onclick="remover(${i})">
+      <button onclick="diminuir(this)">
+        −
+      </button>
 
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" width="20" height="20">
+      <input
+        type="number"
+        class="qtd"
+        value="1"
+        min="1"
+      >
 
-            <path d="M3 6h18"></path>
+      <button onclick="aumentar(this)">
+        +
+      </button>
 
-            <path d="M8 6V4h8v2"></path>
+    </div>
 
-            <path d="M6 6l1 14h10l1-14"></path>
+    <button
+      class="btn"
+      onclick="adicionarCarrinho(this)"
+    >
 
-            <path d="M10 11v6"></path>
+      Adicionar
 
-            <path d="M14 11v6"></path>
+    </button>
 
-          </svg>
+  </div>
 
-        </button>
-
-      </div>
-
-    `;
-
-  });
-
+  `;
 }
-
-/* REMOVER */
-function remover(i){
-
-  carrinho.splice(i,1);
-
-  localStorage.setItem("carrinho", JSON.stringify(carrinho));
-
-  renderizar();
-
-}
-
-/* WHATSAPP */
-function enviarWhatsApp(){
-
-  let msg = "Pedido:%0A";
-
-  carrinho.forEach(item=>{
-
-    msg += `${item.nome} - Qtd: ${item.qtd}%0A`;
-
-  });
-
-  window.open(`https://wa.me/5561999385680?text=${msg}`);
-
-}
-
-/* DESKTOP */
-window.addEventListener("load", () => {
-
-  if(window.innerWidth >= 900){
-
-    document.getElementById("carrinho").classList.add("active");
-
-  }
-
-  renderizar();
-
-});
 
 </script>
 
 <script src="js/carrinho.js"></script>
-
 
 </body>
 </html>
