@@ -360,7 +360,7 @@ try {
 
 /* ADICIONAR */
 function adicionarCarrinho(botao){
-  const card = botao.closest('.card');
+  const card = botao.closest('.card.img');
   const nome = card.querySelector('h3').innerText;
   const qtd = parseInt(card.querySelector('.qtd').value);
 
