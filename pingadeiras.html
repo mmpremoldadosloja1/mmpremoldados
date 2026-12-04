@@ -466,8 +466,11 @@ function renderizar(){
 
 /* REMOVER */
 function remover(i){
+
   carrinho.splice(i,1);
+
   localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
   renderizar();
 }
 
