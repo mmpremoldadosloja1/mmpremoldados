@@ -176,7 +176,7 @@ body{
    IMAGEM DO PRODUTO NO CARRINHO
 ========================= */
 .img-item{
-  width:65px;
+  width:10px;
   height:65px;
   min-width:65px;
   max-width:65px;
@@ -184,7 +184,7 @@ body{
   display:block;
   border-radius:10px;
   background:#f7f7f7;
-  padding:0px;
+  padding:4px;
   border:1px solid #eee;
   flex-shrink:0;
 }
