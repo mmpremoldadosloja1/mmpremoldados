@@ -387,7 +387,6 @@ h2{
 
 <script>
 
-// CONTADOR
 function aumentar(btn){
   const input = btn.parentElement.querySelector('.qtd');
   input.value = parseInt(input.value) + 1;
@@ -398,7 +397,6 @@ function diminuir(btn){
   input.value = Math.max(1, parseInt(input.value) - 1);
 }
 
-// ADICIONAR PRODUTO (PADRÃO NOVO)
 let carrinho;
 
 try {
@@ -431,7 +429,6 @@ function adicionarCarrinho(botao){
     existente.qtd += qtd;
 
   }else{
-    carrinho.push({nome, qtd});
 
     carrinho.push({
       nome,
@@ -440,7 +437,6 @@ function adicionarCarrinho(botao){
 
   }
 
-  salvarCarrinho(); // 🔥 usa o carrinho.js
   salvarCarrinho();
 
 }
@@ -594,8 +590,8 @@ window.addEventListener("load", () => {
 });
 
 </script>
-  
+
 <script src="js/carrinho.js"></script>
-  
+
 </body>
 </html>
