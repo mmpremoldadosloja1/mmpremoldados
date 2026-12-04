@@ -419,217 +419,365 @@ select:invalid{
 </div>
 
 <script>
+/* =====================================
+   CARRINHO INDEPENDENTE - LAJES
+===================================== */
+
+let carrinho = [];
+
+try {
+  const dados = JSON.parse(localStorage.getItem("carrinho"));
+  carrinho = Array.isArray(dados) ? dados : [];
+} catch (e) {
+  carrinho = [];
+}
+
+/* SALVAR */
+
+function salvarCarrinho() {
+  localStorage.setItem("carrinho", JSON.stringify(carrinho));
+  renderCarrinho();
+}
+
+/* ABRIR */
+
+function abrirCarrinho() {
+  const painel = document.getElementById("carrinho");
+  const overlay = document.getElementById("overlay");
+
+  if (painel) painel.classList.add("active");
+
+  if (overlay && window.innerWidth < 900) {
+    overlay.classList.add("active");
+  }
+
+  renderCarrinho();
+}
+
+/* FECHAR */
+
+function fecharCarrinho() {
+  const painel = document.getElementById("carrinho");
+  const overlay = document.getElementById("overlay");
+
+  if (painel) painel.classList.remove("active");
+  if (overlay) overlay.classList.remove("active");
+}
+
+/* REMOVER */
+
+function removerItem(i) {
+  carrinho.splice(i, 1);
+  salvarCarrinho();
+}
+
+/* RENDERIZAR */
+
+function renderCarrinho() {
+  const lista = document.getElementById("lista");
+
+  if (!lista) return;
+
+  lista.innerHTML = "";
+
+  if (carrinho.length === 0) {
+    lista.innerHTML = `
+      <div class="carrinho-vazio">
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke-width="1.8" width="50" height="50">
+          <circle cx="9" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+          <path d="M1 1h4l2.5 12h11.5l2-8H6"></path>
+        </svg>
+        <p>Seu carrinho está vazio</p>
+        <span>Adicione produtos para continuar</span>
+      </div>
+    `;
+    return;
+  }
+
+  carrinho.forEach((item, i) => {
+    const linhas = String(item.nome).split("\n");
+
+    const produto = document.createElement("div");
+    produto.className = "item";
+
+    const faixa = document.createElement("div");
+    faixa.className = "linha-vermelha";
+
+    const info = document.createElement("div");
+    info.className = "info-item";
+
+    const titulo = document.createElement("div");
+    titulo.className = "titulo-item";
+    titulo.textContent = linhas[0] || "";
+
+    info.appendChild(titulo);
+
+    const classes = [
+      "subtitulo-item",
+      "detalhe-produto",
+      "detalhe-produto",
+      "destaque-item"
+    ];
+
+    linhas.slice(1, 5).forEach((linha, index) => {
+      if (!linha) return;
+
+      const detalhe = document.createElement("div");
+      detalhe.className = classes[index];
+      detalhe.textContent = linha;
+
+      info.appendChild(detalhe);
+    });
+
+    const qtd = document.createElement("div");
+    qtd.className = "qtd-item";
+    qtd.textContent = "Quantidade: ";
+
+    const strong = document.createElement("strong");
+    strong.textContent = item.qtd;
+
+    qtd.appendChild(strong);
+    info.appendChild(qtd);
+
+    const remover = document.createElement("button");
+    remover.className = "remover";
+    remover.type = "button";
+    remover.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none"
+        stroke-width="2" width="18" height="18">
+        <path d="M3 6h18"></path>
+        <path d="M8 6V4h8v2"></path>
+        <path d="M6 6l1 14h10l1-14"></path>
+        <path d="M10 11v6"></path>
+        <path d="M14 11v6"></path>
+      </svg>
+    `;
+
+    remover.onclick = () => removerItem(i);
+
+    produto.appendChild(faixa);
+    produto.appendChild(info);
+    produto.appendChild(remover);
+
+    lista.appendChild(produto);
+  });
+}
 
 /* ISOPOR */
-function atualizarIsopor(){
 
-  const tipo =
-    document.getElementById("tipoLaje").value;
+function atualizarIsopor() {
+  const tipo = document.getElementById("tipoLaje");
+  const select = document.getElementById("isopor");
 
-  const select =
-    document.getElementById("isopor");
+  if (!tipo || !select) return;
 
-  select.innerHTML =
-    `<option disabled selected>Selecione o isopor</option>`;
+  select.innerHTML = `
+    <option value="" disabled selected>Selecione o isopor</option>
+  `;
 
-  if(tipo === "H8"){
-
-    select.innerHTML +=
-      `<option>7,5x33</option>`;
-
-    select.innerHTML +=
-      `<option>7,5x40</option>`;
+  if (tipo.value === "H8") {
+    select.innerHTML += `
+      <option value="7,5x33">7,5x33</option>
+      <option value="7,5x40">7,5x40</option>
+    `;
   }
 
-  if(tipo === "H10"){
-
-    select.innerHTML +=
-      `<option>9x33</option>`;
-
-    select.innerHTML +=
-      `<option>9x40</option>`;
+  if (tipo.value === "H10") {
+    select.innerHTML += `
+      <option value="9x33">9x33</option>
+      <option value="9x40">9x40</option>
+    `;
   }
-
 }
 
-/* CONTADOR */
+/* CONTADORES */
 
-function mais(id){
+function mais(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
 
-  let el =
-    document.getElementById(id);
-
-  el.value =
-    parseInt(el.value || 1) + 1;
-
+  el.value = (parseInt(el.value) || 1) + 1;
 }
 
-function dim(id){
+function dim(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
 
-  let el =
-    document.getElementById(id);
-
-  el.value =
-    Math.max(
-      1,
-      parseInt(el.value || 1) - 1
-    );
-
+  el.value = Math.max(1, (parseInt(el.value) || 1) - 1);
 }
 
-/* LISTA VIGAS */
+/* LISTA DE VIGAS */
 
-for(let i = 0.8; i <= 6; i += 0.1){
+function inicializarVigas() {
+  const lista = document.getElementById("listaVigas");
 
-  listaVigas.innerHTML +=
-    `<option value="${i.toFixed(1)}m">`;
+  if (!lista) return;
 
+  lista.innerHTML = "";
+
+  for (let i = 0.8; i <= 6.001; i += 0.1) {
+    const tamanho = i.toFixed(1) + "m";
+
+    const option = document.createElement("option");
+    option.value = tamanho;
+    option.textContent = tamanho;
+
+    lista.appendChild(option);
+  }
 }
 
-/* CALCULO M2 */
+/* CALCULAR METRAGEM */
 
-document
-  .getElementById("c")
-  .addEventListener("input", calcularM2);
+function calcularM2() {
+  const cEl = document.getElementById("c");
+  const lEl = document.getElementById("l");
+  const resultado = document.getElementById("m2");
 
-document
-  .getElementById("l")
-  .addEventListener("input", calcularM2);
+  if (!cEl || !lEl || !resultado) return;
 
-function calcularM2(){
+  const c = parseFloat(cEl.value.replace(",", ".")) || 0;
+  const l = parseFloat(lEl.value.replace(",", ".")) || 0;
 
-  let c =
-    parseFloat(
-      document.getElementById("c").value
-    ) || 0;
-
-  let l =
-    parseFloat(
-      document.getElementById("l").value
-    ) || 0;
-
-  let total =
-    (c * l).toFixed(2);
-
-  document.getElementById("m2").innerText =
-    total + " m²";
-
+  resultado.innerText = (c * l).toFixed(2) + " m²";
 }
 
-/* ADD LAJE */
+/* ADICIONAR LAJE */
 
-function addLaje(){
+function addLaje() {
+  const tipo = document.getElementById("tipoLaje").value;
+  const iso = document.getElementById("isopor").value;
+  const c = document.getElementById("c").value;
+  const l = document.getElementById("l").value;
 
-  let tipo =
-    document.getElementById("tipoLaje").value;
+  const comprimento = parseFloat(c.replace(",", "."));
+  const largura = parseFloat(l.replace(",", "."));
 
-  let iso =
-    document.getElementById("isopor").value;
-
-  let c =
-    document.getElementById("c").value;
-
-  let l =
-    document.getElementById("l").value;
-
-  let m2 =
-    (
-      parseFloat(c || 0) *
-      parseFloat(l || 0)
-    ).toFixed(2);
-
-  if(!tipo || !iso || !c || !l){
-
-    alert("Preencha todos os campos da laje");
+  if (
+    !tipo || !iso || !c || !l ||
+    !Number.isFinite(comprimento) ||
+    !Number.isFinite(largura) ||
+    comprimento <= 0 || largura <= 0
+  ) {
+    alert("Preencha todos os campos da laje corretamente.");
     return;
-
   }
+
+  const m2 = (comprimento * largura).toFixed(2);
 
   carrinho.push({
-
-    nome:
-`Laje
+    nome: `Laje
 ${tipo}
 Isopor ${iso}
 ${c}m x ${l}m
 ${m2} m²`,
-
-    qtd:1
-
+    qtd: 1
   });
 
   salvarCarrinho();
-
   abrirCarrinho();
-
 }
 
-/* ADD VIGA */
+/* ADICIONAR VIGA */
 
-function addViga(){
+function addViga() {
+  const tipo = document.getElementById("tipoViga").value;
+  const tam = document.getElementById("tamViga").value;
+  const qtd = parseInt(document.getElementById("qv").value) || 1;
 
-  let tipo =
-    document.getElementById("tipoViga").value;
-
-  let tam =
-    document.getElementById("tamViga").value;
-
-  let qtd =
-    document.getElementById("qv").value;
-
-  if(!tam){
-
-    alert("Informe o tamanho da viga");
+  if (!tam || qtd < 1) {
+    alert("Informe o tamanho e a quantidade da viga.");
     return;
-
   }
 
   carrinho.push({
-
-    nome:
-`Viga
+    nome: `Viga
 ${tipo}
 ${tam}`,
-
-    qtd:qtd
-
+    qtd: qtd
   });
 
   salvarCarrinho();
-
   abrirCarrinho();
-
 }
 
-/* ADD ISOPOR */
+/* ADICIONAR ISOPOR */
 
-function addIso(){
+function addIso() {
+  const tipo = document.getElementById("tipoIso").value;
+  const qtd = parseInt(document.getElementById("qi").value) || 1;
 
-  let tipo =
-    document.getElementById("tipoIso").value;
-
-  let qtd =
-    document.getElementById("qi").value;
+  if (!tipo || qtd < 1) {
+    alert("Selecione o tipo de isopor.");
+    return;
+  }
 
   carrinho.push({
-
-    nome:
-`Isopor
+    nome: `Isopor
 ${tipo}`,
-
-    qtd:qtd
-
+    qtd: qtd
   });
 
   salvarCarrinho();
-
   abrirCarrinho();
+}
 
+/* WHATSAPP */
+
+function enviarWhatsApp() {
+  if (carrinho.length === 0) {
+    alert("Seu carrinho está vazio.");
+    return;
+  }
+
+  let msg = "*NOVO PEDIDO - MM PRÉ-MOLDADOS*\n\n";
+
+  carrinho.forEach((item, index) => {
+    const linhas = String(item.nome).split("\n");
+
+    msg += `*${index + 1}. ${linhas[0]}*\n`;
+
+    linhas.slice(1).forEach(linha => {
+      msg += linha + "\n";
+    });
+
+    msg += `Quantidade: ${item.qtd}\n\n`;
+    msg += "----------------------\n\n";
+  });
+
+  const url =
+    "https://wa.me/5561999385680?text=" +
+    encodeURIComponent(msg);
+
+  window.open(url, "_blank");
+}
+
+/* INICIALIZAÇÃO */
+
+function iniciarLajes() {
+  inicializarVigas();
+
+  const c = document.getElementById("c");
+  const l = document.getElementById("l");
+
+  if (c) c.addEventListener("input", calcularM2);
+  if (l) l.addEventListener("input", calcularM2);
+
+  renderCarrinho();
+
+  if (window.innerWidth >= 900) {
+    const painel = document.getElementById("carrinho");
+    if (painel) painel.classList.add("active");
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciarLajes);
+} else {
+  iniciarLajes();
 }
 
 </script>
-
-<script src="js/carrinho.js"></script>
-
 </body>
 </html>
