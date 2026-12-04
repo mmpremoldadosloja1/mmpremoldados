@@ -348,6 +348,7 @@ function diminuir(btn){
 }
 
 let carrinho;
+
 try {
   carrinho = JSON.parse(localStorage.getItem('carrinho'));
   if(!Array.isArray(carrinho)){
@@ -361,8 +362,8 @@ try {
 function adicionarCarrinho(botao){
   const card = botao.closest('.card');
   const nome = card.querySelector('h3').innerText;
-  const imagem = card.querySelector('img')?.src || '';
   const qtd = parseInt(card.querySelector('.qtd').value);
+
   const medidaSelect = card.querySelector('select');
   const medida = medidaSelect ? medidaSelect.value : '';
 
@@ -372,15 +373,11 @@ function adicionarCarrinho(botao){
 
   if(existente){
     existente.qtd += qtd;
-    if(!existente.imagem){
-      existente.imagem = imagem;
-    }
   }else{
     carrinho.push({
       nome,
       medida,
-      qtd,
-      imagem
+      qtd
     });
   }
 
@@ -429,13 +426,6 @@ function renderizar(){
   carrinho.forEach((item, i)=>{
     lista.innerHTML += `
       <div class="item">
-
-        ${item.imagem ? `
-          <div class="item-imagem">
-            <img src="${item.imagem}" alt="${item.nome}">
-          </div>
-        ` : ''}
-
         <div class="info-item">
           <div class="titulo-item">${item.nome}</div>
 
@@ -459,7 +449,6 @@ function renderizar(){
             <path d="M14 11v6"></path>
           </svg>
         </button>
-
       </div>
     `;
   });
@@ -500,6 +489,7 @@ window.addEventListener("load", () => {
   renderizar();
 });
 </script>
+
 <script src="js/carrinho.js"></script>
 </body>
 </html>
